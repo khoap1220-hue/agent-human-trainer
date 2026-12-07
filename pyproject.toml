@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-human-trainer"
-version = "1.0.0"
-description = "Contrastive DPO/SFT Training Suite, 5-Tier Behavioral Scoring Engine (D1..D5), and AST Quality Gate for aligning AI Coding Agents with Senior Human Engineering Standards."
+version = "1.1.0"
+description = "Stop coding agents from deleting tests, hallucinating file paths, using floats for money, and writing AI-slop PRs — zero-dependency 14-Class Spec Auditor, Gen-5 AST Patch Guard & DPO/SFT Suite."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -13,15 +13,16 @@ authors = [
     {name = "Khoa Phan", email = "233728558+khoap1220-hue@users.noreply.github.com"}
 ]
 keywords = [
-    "ai-agents",
-    "dpo-dataset",
-    "sft-dataset",
-    "llm-alignment",
-    "software-engineering",
+    "coding-agents",
+    "claude-code",
+    "cursor",
+    "agent-skills",
+    "ast",
     "code-review",
-    "prompt-injection",
-    "ast-verification",
-    "benchmark",
+    "pull-requests",
+    "dpo",
+    "python",
+    "ai-safety",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",

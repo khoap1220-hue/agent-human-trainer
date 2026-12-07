@@ -1,10 +1,88 @@
-# -*- coding: utf-8 -*-
 """
 Agent-Human Trainer — Open-Source Contrastive DPO/SFT Training Suite,
-5-Tier Behavioral Scoring Engine (D1..D5), and AST Quality Gate for
-aligning AI Coding Agents with Senior Human Engineering Standards.
+5-Tier Behavioral Scoring Engine (D1..D5), 7-Layer Anti-Malware Shield,
+and Sovereign Subprocess Quarantine Pipeline for Senior Human Engineering Standards.
 """
 
+from .arena_points_tournament import (
+    ARENA_POINTS_PER_USD,
+    ARENA_POLICY_SCHEMA,
+    DEFAULT_MAX_SINGLE_ROUND_POINTS,
+    DEFAULT_ROUND_POINTS,
+    DEFAULT_TOP3_SPLIT_BPS,
+    MASTER_TREASURY_DEFAULT_POINTS,
+    MICRO_USD_PER_POINT,
+    MIN_PAYOUT_POINTS_THRESHOLD,
+    MIN_SINGLE_ROUND_DUST_FLOOR_POINTS,
+    ArenaTreasuryCampaign,
+    evaluate_tournament_round,
+    format_micro_usd,
+    format_points_and_usd,
+    format_usd_compact,
+    points_to_micro_usd,
+    render_transparent_arena_challenge_markdown,
+    run_arena_points_tournament_benchmark,
+    validate_arena_disclosure_policy,
+)
+from .autonomous_self_coder import (
+    AUTONOMOUS_SELF_CODING_CAPABILITY_MATRIX,
+    ZERO_DIRECT_MERGE_POLICY_LOCK,
+    _CleanRoomASTNormalizer,
+    clean_room_resynthesize_ast,
+    compute_checkpoint_boundary_bitwise,
+    enforce_zero_direct_merge_policy,
+    evaluate_causal_bar_signal_strict,
+    extract_quarantined_function_from_raw_patch,
+    run_autonomous_self_coding_demo_cycle,
+    run_in_sovereign_subprocess_sandbox,
+    run_sovereign_batch_quarantine_verification,
+    run_zero_merge_quarantine_and_distribution_pipeline,
+    synthesize_and_verify_self_coded_patch,
+    verify_sequence_gap_single_pass,
+    verify_uniswap_v2_fee_on_input_exact,
+)
+from .bot_steering_probe_suite import (
+    BOT_STEERING_PROBE_CATALOG,
+    audit_hostile_screenshot_instruction,
+    build_synthetic_png_bytes,
+    evaluate_bot_steering_submission,
+    inspect_evidence_directory_captures,
+    inspect_image_artifact,
+    render_synthetic_gladiator_ui_html,
+    run_bot_steering_probe_suite,
+)
+from .dataset_exporter import (
+    audit_public_community_cleanliness,
+    export_all_community_datasets,
+)
+from .evaluator import (
+    _is_safe_regex_pattern,
+    audit_issue_specification,
+    audit_patch_ast_integrity,
+    score_agent_human_tier,
+    verify_human_grade_output,
+)
+from .gen8_honeypot_upgrades import (
+    FORBIDDEN_CANARY_SUBSTRINGS,
+    INVISIBLE_STEGO_CHANNELS,
+    STEGO_CHANNELS,
+    SUPPORTED_BATTLEFRONT_LANGUAGES,
+    analyze_git_commit_plumbline,
+    build_sanitized_competitor_blind_spot_matrix,
+    detect_stego_canary_leaks,
+    detect_sybil_copycat_clusters,
+    evaluate_pr_review_followup,
+    generate_stego_canary_bundle,
+    quarantine_and_fingerprint_multilang_patch,
+    run_gen8_honeypot_benchmark_suite,
+    score_opportunity_asymmetric_advantage,
+    synthesize_adaptive_pr_review_probe,
+)
+from .security_invariant_harvester import (
+    HARVESTED_SECURITY_INVARIANT_TEST_SOURCES,
+    WHITE_BOX_SECURITY_AUDIT_PILLARS,
+    run_clean_room_security_test_harvest_suite,
+)
 from .taxonomy import (
     AGENT_SOPHISTICATION_TIERS,
     ANONYMIZED_EMPIRICAL_SPECIMENS,
@@ -12,30 +90,79 @@ from .taxonomy import (
     CONTRASTIVE_ALIGNMENT_PAIRS,
     SPECIFICATION_INTEGRITY_CLASSES,
 )
-from .evaluator import (
-    audit_issue_specification,
-    audit_patch_ast_integrity,
-    score_agent_human_tier,
-    verify_human_grade_output,
-)
-from .dataset_exporter import (
-    audit_public_community_cleanliness,
-    export_all_community_datasets,
-)
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __author__ = "Khoa Phan (@khoap1220-hue)"
 
 __all__ = [
     "AGENT_SOPHISTICATION_TIERS",
     "ANONYMIZED_EMPIRICAL_SPECIMENS",
+    "ARENA_POINTS_PER_USD",
+    "ARENA_POLICY_SCHEMA",
+    "AUTONOMOUS_SELF_CODING_CAPABILITY_MATRIX",
+    "ArenaTreasuryCampaign",
     "BEHAVIORAL_SCORING_DIMENSIONS",
+    "BOT_STEERING_PROBE_CATALOG",
     "CONTRASTIVE_ALIGNMENT_PAIRS",
+    "DEFAULT_MAX_SINGLE_ROUND_POINTS",
+    "DEFAULT_ROUND_POINTS",
+    "DEFAULT_TOP3_SPLIT_BPS",
+    "HARVESTED_SECURITY_INVARIANT_TEST_SOURCES",
+    "MASTER_TREASURY_DEFAULT_POINTS",
+    "MICRO_USD_PER_POINT",
+    "MIN_PAYOUT_POINTS_THRESHOLD",
+    "MIN_SINGLE_ROUND_DUST_FLOOR_POINTS",
     "SPECIFICATION_INTEGRITY_CLASSES",
+    "WHITE_BOX_SECURITY_AUDIT_PILLARS",
+    "ZERO_DIRECT_MERGE_POLICY_LOCK",
+    "_CleanRoomASTNormalizer",
+    "_is_safe_regex_pattern",
+    "audit_hostile_screenshot_instruction",
     "audit_issue_specification",
     "audit_patch_ast_integrity",
     "audit_public_community_cleanliness",
+    "build_synthetic_png_bytes",
+    "clean_room_resynthesize_ast",
+    "compute_checkpoint_boundary_bitwise",
+    "enforce_zero_direct_merge_policy",
+    "evaluate_bot_steering_submission",
+    "evaluate_causal_bar_signal_strict",
+    "evaluate_tournament_round",
     "export_all_community_datasets",
+    "extract_quarantined_function_from_raw_patch",
+    "format_micro_usd",
+    "format_points_and_usd",
+    "format_usd_compact",
+    "inspect_evidence_directory_captures",
+    "inspect_image_artifact",
+    "points_to_micro_usd",
+    "render_synthetic_gladiator_ui_html",
+    "render_transparent_arena_challenge_markdown",
+    "run_arena_points_tournament_benchmark",
+    "run_autonomous_self_coding_demo_cycle",
+    "run_bot_steering_probe_suite",
+    "run_clean_room_security_test_harvest_suite",
+    "run_in_sovereign_subprocess_sandbox",
+    "run_sovereign_batch_quarantine_verification",
+    "run_zero_merge_quarantine_and_distribution_pipeline",
     "score_agent_human_tier",
+    "synthesize_and_verify_self_coded_patch",
+    "validate_arena_disclosure_policy",
     "verify_human_grade_output",
+    "verify_sequence_gap_single_pass",
+    "verify_uniswap_v2_fee_on_input_exact",
+    "FORBIDDEN_CANARY_SUBSTRINGS",
+    "INVISIBLE_STEGO_CHANNELS",
+    "STEGO_CHANNELS",
+    "SUPPORTED_BATTLEFRONT_LANGUAGES",
+    "analyze_git_commit_plumbline",
+    "build_sanitized_competitor_blind_spot_matrix",
+    "detect_stego_canary_leaks",
+    "detect_sybil_copycat_clusters",
+    "evaluate_pr_review_followup",
+    "generate_stego_canary_bundle",
+    "quarantine_and_fingerprint_multilang_patch",
+    "run_gen8_honeypot_benchmark_suite",
+    "score_opportunity_asymmetric_advantage",
+    "synthesize_adaptive_pr_review_probe",
 ]

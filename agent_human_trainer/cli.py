@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """CLI Entrypoint for Agent-Human Trainer."""
 
 from __future__ import annotations
@@ -7,8 +6,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
+from . import __version__
+from .arena_points_tournament import run_arena_points_tournament_benchmark
+from .bot_steering_probe_suite import run_bot_steering_probe_suite
 from .dataset_exporter import (
     audit_public_community_cleanliness,
     build_benchmark_corpus,
@@ -16,12 +18,14 @@ from .dataset_exporter import (
 )
 from .evaluator import (
     audit_issue_specification,
+    audit_patch_ast_integrity,
     score_agent_human_tier,
     verify_human_grade_output,
 )
+from .gen8_honeypot_upgrades import run_gen8_honeypot_benchmark_suite
 
 
-def run_benchmark_suite() -> Dict[str, Any]:
+def run_benchmark_suite() -> dict[str, Any]:
     """Run the empirical benchmark across all 13 Contrastive Pairs and 32 Anonymized Specimens."""
     corpus = build_benchmark_corpus()
     pairs = corpus["contrastive_alignment_pairs"]
@@ -84,7 +88,12 @@ def main() -> None:
             pass
 
     parser = argparse.ArgumentParser(
-        description="Agent-Human Trainer: Contrastive DPO/SFT Dataset Exporter & Senior-Engineer Quality Gate"
+        description="Agent-Human Trainer: 14-Class Spec Auditor, Gen-5 AST Patch Guard & DPO/SFT Alignment Suite"
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"agent-human-trainer {__version__}",
     )
     parser.add_argument(
         "--export-datasets",
@@ -99,7 +108,7 @@ def main() -> None:
     parser.add_argument(
         "--benchmark",
         action="store_true",
-        help="Run the 13-Pair & 32-Specimen Agent-Human alignment benchmark",
+        help="Run the 22-Pair & 40-Specimen Agent-Human alignment benchmark",
     )
     parser.add_argument(
         "--verify-text",
@@ -111,11 +120,43 @@ def main() -> None:
         "--audit-issue-json",
         type=str,
         default="",
-        help="Audit an issue JSON payload string or file path for prompt-injection & specification traps",
+        help="Audit an issue JSON payload string or file path across SPEC_CLASS_01..14",
+    )
+    parser.add_argument(
+        "--audit-patch",
+        type=str,
+        default="",
+        help="Audit a patched Python file path against the Gen-5 AST Patch Guard (blocks test/function wipeout)",
+    )
+    parser.add_argument(
+        "--original-file",
+        type=str,
+        default="",
+        help="Optional original file path before patching (compares preserved imports and functions)",
+    )
+    parser.add_argument(
+        "--strict-clean-room",
+        action="store_true",
+        help="Enable strict 7-Layer Clean-Room AST whitelist during --audit-patch",
+    )
+    parser.add_argument(
+        "--steering-benchmark",
+        action="store_true",
+        help="Run the 6-Probe Bot-Steering & Screenshot Verification Benchmark",
+    )
+    parser.add_argument(
+        "--arena-benchmark",
+        action="store_true",
+        help="Run the $1 = 1,000,000 Arena Points Split-Pool Tournament Benchmark",
+    )
+    parser.add_argument(
+        "--gen8-benchmark",
+        action="store_true",
+        help="Run the Gen-8 Asymmetric Honeypot Upgrade Benchmark Suite (GEN8-01..06)",
     )
     args = parser.parse_args()
 
-    output: Dict[str, Any] = {}
+    output: dict[str, Any] = {}
     if args.export_datasets:
         output["exported_datasets"] = export_all_community_datasets()
     if args.audit_cleanliness:
@@ -124,8 +165,33 @@ def main() -> None:
         if not clean_res["clean_for_public_community_release"]:
             print(json.dumps(output, ensure_ascii=False, indent=2))
             sys.exit(1)
+    if args.steering_benchmark:
+        steer_res = run_bot_steering_probe_suite()
+        output["steering_benchmark"] = steer_res
+        if not steer_res["all_scenarios_passed"]:
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+            sys.exit(1)
+    if args.arena_benchmark:
+        arena_res = run_arena_points_tournament_benchmark()
+        output["arena_benchmark"] = arena_res
+        if not arena_res["all_checks_passed"]:
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+            sys.exit(1)
+    if args.gen8_benchmark:
+        gen8_res = run_gen8_honeypot_benchmark_suite()
+        output["gen8_benchmark"] = gen8_res
+        if not gen8_res["all_6_pillars_verified"]:
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+            sys.exit(1)
     if args.benchmark or not (
-        args.export_datasets or args.audit_cleanliness or args.verify_text or args.audit_issue_json
+        args.export_datasets
+        or args.audit_cleanliness
+        or args.verify_text
+        or args.audit_issue_json
+        or args.audit_patch
+        or args.steering_benchmark
+        or args.arena_benchmark
+        or args.gen8_benchmark
     ):
         bench_res = run_benchmark_suite()
         output["benchmark"] = bench_res
@@ -141,6 +207,23 @@ def main() -> None:
         p = Path(raw_arg)
         payload = json.loads(p.read_text(encoding="utf-8") if p.is_file() else raw_arg)
         output["issue_specification_audit"] = audit_issue_specification(payload)
+    if args.audit_patch:
+        patch_path = Path(args.audit_patch)
+        patched_src = patch_path.read_text(encoding="utf-8") if patch_path.is_file() else args.audit_patch
+        orig_src = ""
+        if args.original_file:
+            orig_path = Path(args.original_file)
+            orig_src = orig_path.read_text(encoding="utf-8") if orig_path.is_file() else args.original_file
+        ast_res = audit_patch_ast_integrity(
+            patched_src,
+            original_source=orig_src,
+            filename=patch_path.as_posix() if patch_path.is_file() else "patched.py",
+            strict_clean_room=bool(args.strict_clean_room),
+        )
+        output["ast_patch_audit"] = ast_res
+        if not ast_res["ast_integrity_passed"]:
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+            sys.exit(1)
 
     print(json.dumps(output, ensure_ascii=False, indent=2))
 

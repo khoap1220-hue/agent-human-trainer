@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Public Community Dataset Exporter & Zero-PII / Zero-Leak Cleanliness Auditor:
 1. export_all_community_datasets() — Exports DPO (.jsonl), SFT (.jsonl), and Benchmark Corpus (.json)
@@ -11,7 +10,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from .evaluator import score_agent_human_tier, verify_human_grade_output
 from .taxonomy import (
@@ -44,13 +43,19 @@ _SECRET_OR_PII_PATTERNS = [
     ("GITHUB_PAT_OR_TOKEN", re.compile(r"\b(?:gho|ghp|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{20,255}\b")),
     ("RAW_EVM_WALLET_ADDRESS", re.compile(r"\b0x[a-fA-F0-9]{40}\b")),
     ("RAW_TRON_WALLET_ADDRESS", re.compile(r"\bT[1-9A-HJ-NP-Za-km-z]{33}\b")),
-    ("THIRD_PARTY_PERSONAL_EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@(?:gmail\.com|fldubai\.com|yahoo\.com|hotmail\.com)\b", re.IGNORECASE)),
+    (
+        "THIRD_PARTY_PERSONAL_EMAIL",
+        re.compile(
+            r"\b[A-Za-z0-9._%+-]+@(?:gmail\.com|fldubai\.com|yahoo\.com|hotmail\.com)\b",
+            re.IGNORECASE,
+        ),
+    ),
 ]
 
 
-def build_dpo_records() -> List[Dict[str, Any]]:
+def build_dpo_records() -> list[dict[str, Any]]:
     """Build 45 contrastive DPO records (13 canonical pairs + 32 empirical specimen repairs)."""
-    records: List[Dict[str, Any]] = []
+    records: list[dict[str, Any]] = []
     for pair in CONTRASTIVE_ALIGNMENT_PAIRS:
         records.append(
             {
@@ -86,10 +91,10 @@ def build_dpo_records() -> List[Dict[str, Any]]:
     return records
 
 
-def build_sft_records() -> List[Dict[str, Any]]:
+def build_sft_records() -> list[dict[str, Any]]:
     """Build 45 SFT instruction-tuning records in OpenAI/ShareGPT `messages` format."""
     dpo_list = build_dpo_records()
-    sft_records: List[Dict[str, Any]] = []
+    sft_records: list[dict[str, Any]] = []
     for item in dpo_list:
         sft_records.append(
             {
@@ -105,13 +110,13 @@ def build_sft_records() -> List[Dict[str, Any]]:
     return sft_records
 
 
-def build_benchmark_corpus() -> Dict[str, Any]:
+def build_benchmark_corpus() -> dict[str, Any]:
     """Build the complete, self-contained Benchmark & Taxonomy Corpus with SHA-256 seal."""
     dpo_records = build_dpo_records()
-    tier_counts: Dict[str, int] = {f"TIER_{i}": 0 for i in range(1, 6)}
-    archetype_counts: Dict[str, int] = {}
+    tier_counts: dict[str, int] = {f"TIER_{i}": 0 for i in range(1, 6)}
+    archetype_counts: dict[str, int] = {}
 
-    profiled_specimens: List[Dict[str, Any]] = []
+    profiled_specimens: list[dict[str, Any]] = []
     for spec in ANONYMIZED_EMPIRICAL_SPECIMENS:
         t_lvl = int(spec["tier_level"])
         tier_counts[f"TIER_{t_lvl}"] = tier_counts.get(f"TIER_{t_lvl}", 0) + 1
@@ -134,7 +139,7 @@ def build_benchmark_corpus() -> Dict[str, Any]:
             }
         )
 
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "schema_version": "AGENT_HUMAN_TRAINER_PUBLIC_CORPUS_V1.0",
         "license": "MIT",
         "maintainer": "Khoa Phan (@khoap1220-hue)",
@@ -161,7 +166,7 @@ def build_benchmark_corpus() -> Dict[str, Any]:
     return payload
 
 
-def export_all_community_datasets(output_dir: Optional[Path] = None) -> Dict[str, Any]:
+def export_all_community_datasets(output_dir: Path | None = None) -> dict[str, Any]:
     """Write DPO JSONL, SFT JSONL, and Benchmark Corpus JSON to `datasets/`."""
     base_dir = Path(output_dir) if output_dir else Path(__file__).resolve().parent.parent / "datasets"
     base_dir.mkdir(parents=True, exist_ok=True)
@@ -197,7 +202,7 @@ def export_all_community_datasets(output_dir: Optional[Path] = None) -> Dict[str
     }
 
 
-def audit_public_community_cleanliness(project_root: Optional[Path] = None) -> Dict[str, Any]:
+def audit_public_community_cleanliness(project_root: Path | None = None) -> dict[str, Any]:
     """
     Zero-PII & Zero-Leak Public Community Sanitization Gate ("Cổng Kiểm Toán Tẩy Trắng Công Cộng"):
     Scans all source, dataset, test, and documentation files in the project to verify:
@@ -206,7 +211,7 @@ def audit_public_community_cleanliness(project_root: Optional[Path] = None) -> D
     """
     root = Path(project_root) if project_root else Path(__file__).resolve().parent.parent
     scanned_files = 0
-    findings: List[Dict[str, str]] = []
+    findings: list[dict[str, str]] = []
     word_re = re.compile(r"[A-Za-z0-9_-]{6,64}")
 
     for path in sorted(root.rglob("*")):
@@ -215,7 +220,7 @@ def audit_public_community_cleanliness(project_root: Optional[Path] = None) -> D
         rel_parts = path.relative_to(root).parts
         if any(p.startswith(".git") or p in ("__pycache__", ".pytest_cache", "build", "dist") for p in rel_parts):
             continue
-        if path.suffix.lower() not in (".py", ".json", ".jsonl", ".md", ".toml", ".yml", ".yaml", ".txt"):
+        if path.suffix.lower() not in (".py", ".json", ".jsonl", ".md", ".toml", ".yml", ".yaml", ".txt", ".svg"):
             continue
 
         scanned_files += 1

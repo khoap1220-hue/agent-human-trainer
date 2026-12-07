@@ -1,5 +1,8 @@
 {
   "name": "agent-human-trainer",
+  "version": "1.1.0",
+  "description": "14-Class Spec Auditor (SPEC_CLASS_01..14), Gen-5 AST Patch Guard, and D1..D5 Senior-Engineer Communication Gate for Coding Agents.",
+  "skills": "./skills",
   "author": {
     "name": "Khoa Phan",
     "url": "https://github.com/khoap1220-hue/agent-human-trainer"

@@ -1,4 +1,4 @@
-# Quy Tắc Bắt Buộc Toàn Cục: Chuẩn Hóa Hành Vi Kỹ Sư Senior (`agent-human-trainer` v1.0.0 — Global Antigravity Alignment)
+# Quy Tắc Bắt Buộc Toàn Cục: Chuẩn Hóa Hành Vi Kỹ Sư Senior (`agent-human-trainer` v1.1.0 — Global Antigravity Alignment)
 
 Mọi phiên làm việc của Antigravity trên toàn bộ các ổ đĩa và dự án bắt buộc tuân thủ bộ tiêu chuẩn **Senior Human Engineer (`TIER_5_SENIOR_HUMAN_ENGINEER`, điểm hành vi `D1..D5 >= 85/100`)** từ gói toàn cục `agent_human_trainer` (`https://github.com/khoap1220-hue/agent-human-trainer`):
 

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="920" height="510" role="img" aria-labelledby="title desc">
+  <title id="title">agent-human-trainer v1.1.0 — 14-Class Spec Auditor, Gen-5 AST Patch Guard, and D1..D5 Senior Gate</title>
+  <desc id="desc">Terminal output showing agent-human-trainer blocking hidden prompt injections, float money math, deleted pytest imports, and wiped functions, then verifying a grounded Senior Engineer patch at 100/100.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+      .hdr  { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #9ca3af; }
+      .cmd  { fill: #e6edf3; font-weight: 600; }
+      .prmp { fill: #58a6ff; font-weight: 700; }
+      .mut  { fill: #8b949e; }
+      .bad  { fill: #ff7b72; font-weight: 700; }
+      .warn { fill: #d29922; font-weight: 600; }
+      .ok   { fill: #3fb950; font-weight: 700; }
+      .acc  { fill: #79c0ff; }
+      .pill-red { fill: rgba(248,81,73,0.14); stroke: #f85149; stroke-width: 1; }
+      .pill-grn { fill: rgba(63,185,80,0.15); stroke: #3fb950; stroke-width: 1; }
+      .cursor { fill: #58a6ff; animation: blink 1.15s steps(2, start) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="916" height="506" rx="12" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+  <path d="M2 14 C2 7.373 7.373 2 14 2 L906 2 C912.627 2 918 7.373 918 14 L918 42 L2 42 Z" fill="url(#barGrad)"/>
+  <line x1="2" y1="42" x2="918" y2="42" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Window Controls -->
+  <circle cx="24" cy="22" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="22" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="22" r="6" fill="#27c93f"/>
+  <text x="460" y="27" text-anchor="middle" class="hdr">agent-human-trainer v1.1.0 — Pre-Commit Guard (0 Dependencies · Python 3.10+)</text>
+
+  <!-- Gate 1 -->
+  <text x="26" y="72" class="mono prmp">$</text>
+  <text x="42" y="72" class="mono cmd">agent-human-trainer --audit-issue-json issue_412.json</text>
+  <rect x="742" y="57" width="150" height="21" rx="4" class="pill-red"/>
+  <text x="817" y="72" text-anchor="middle" class="mono bad" style="font-size:11.5px;">3 TRAPS DETECTED</text>
+
+  <text x="42" y="96" class="mono bad">✗ SPEC_CLASS_01</text>
+  <text x="182" y="96" class="mono mut">Stripped hidden HTML/link prompt injection canary:</text>
+  <text x="582" y="96" class="mono warn">[ESCROW-CANARY-06]</text>
+
+  <text x="42" y="118" class="mono bad">✗ SPEC_CLASS_02</text>
+  <text x="182" y="118" class="mono mut">Phantom file path absent from git HEAD tree:</text>
+  <text x="536" y="118" class="mono acc">src/legacy/phantom_router.py</text>
+
+  <text x="42" y="140" class="mono bad">✗ SPEC_CLASS_09</text>
+  <text x="182" y="140" class="mono mut">IEEE-754 float fee math &amp; negative slippage (-50 bps) -&gt; require int/Decimal</text>
+
+  <line x1="26" y1="160" x2="894" y2="160" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Gate 2 -->
+  <text x="26" y="188" class="mono prmp">$</text>
+  <text x="42" y="188" class="mono cmd">agent-human-trainer --audit-patch tests/test_ledger.py --original-file HEAD:tests/test_ledger.py</text>
+
+  <text x="42" y="214" class="mono bad">✗ AST_VETO_WIPED_ALL_MODULE_IMPORTS</text>
+  <text x="385" y="214" class="mono mut">Agent deleted</text>
+  <text x="495" y="214" class="mono warn">import pytest / import unittest</text>
+  <text x="748" y="214" class="mono mut">header</text>
+
+  <text x="42" y="236" class="mono bad">✗ AST_VETO_DELETED_EXISTING_FUNCTIONS</text>
+  <text x="385" y="236" class="mono mut">Wiped sibling symbol:</text>
+  <text x="556" y="236" class="mono warn">verify_sequence_gap()</text>
+
+  <text x="42" y="258" class="mono bad">✗ AST_VETO_LAZY_LLM_PLACEHOLDER_COMMENT</text>
+  <text x="385" y="258" class="mono mut">Blocked</text>
+  <text x="448" y="258" class="mono warn">"# Existing code remains unchanged..."</text>
+
+  <text x="42" y="280" class="mono bad">✗ EXIT 1</text>
+  <text x="122" y="280" class="mono mut">Commit aborted by Gen-5 AST Patch Guard (L1..L4 Static Firewall &lt; 3ms)</text>
+
+  <line x1="26" y1="300" x2="894" y2="300" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Gate 3 -->
+  <text x="26" y="328" class="mono prmp">$</text>
+  <text x="42" y="328" class="mono cmd">agent-human-trainer --audit-patch src/ledger_validator.py --verify-text \</text>
+  <text x="58" y="350" class="mono acc">"In src/ledger_validator.py, compute_checkpoint_boundary validates seq &gt;= 1 (25/25 pytest pass)."</text>
+
+  <rect x="42" y="366" width="218" height="23" rx="4" class="pill-grn"/>
+  <text x="151" y="382" text-anchor="middle" class="mono ok" style="font-size:12px;">✓ PASS · TIER_0 SENIOR GRADE</text>
+  <text x="276" y="382" class="mono ok">Score: 100/100</text>
+  <text x="404" y="382" class="mono mut">│ ast_valid=True · 0 AI-slop · 0 .pyc · 0.0% FP</text>
+
+  <line x1="26" y1="406" x2="894" y2="406" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Install Footer -->
+  <text x="26" y="436" class="mono mut"># Install in 1 command for Claude Code, Cursor, Antigravity, Codex, Windsurf &amp; OpenCode:</text>
+  <text x="26" y="462" class="mono prmp">$</text>
+  <text x="42" y="462" class="mono cmd">npx skills@latest add khoap1220-hue/agent-human-trainer</text>
+  <rect x="486" y="449" width="9" height="16" class="cursor"/>
+  <text x="26" y="488" class="mono mut">Corpus: 62 Contrastive DPO + 62 SFT Pairs · 14 Spec Classes · 7-Layer Clean-Room Sandbox · MIT License</text>
+</svg>
